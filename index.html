@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<title>Milton Systems — Create. Develop. Innovate.</title>
+<meta name="description" content="Milton Systems turns ideas into practical digital solutions that make everyday life and work easier.">
+<style>
+:root{
+  --bg:#090e1b;--panel:#10182a;--panel2:#141f34;--ink:#f4f7fb;--muted:#a7b3c7;
+  --line:rgba(255,255,255,.10);--cyan:#64e1d4;--blue:#7ca9ff;--violet:#b69aff;
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,14,27,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.04em;font-size:1.18rem}
+.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#08111d;font-weight:900;font-size:17px}
+.navlinks{display:flex;gap:30px;color:var(--muted);font-size:.92rem}
+.navlinks a:hover{color:var(--ink)}
+.nav-cta{padding:10px 16px;border:1px solid rgba(100,225,212,.45);border-radius:999px;color:var(--cyan);font-size:.88rem}
+.menu{display:none;background:none;border:0;color:var(--ink);font-size:25px}
+.hero{position:relative;overflow:hidden;padding:112px 0 92px;min-height:610px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;width:680px;height:680px;right:-110px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(88,151,255,.20),rgba(113,93,219,.08) 42%,transparent 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;width:520px;height:520px;right:8%;top:80px;border:1px solid rgba(124,169,255,.12);border-radius:50%;box-shadow:0 0 0 48px rgba(124,169,255,.025),0 0 0 96px rgba(124,169,255,.018);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--cyan)}
+h1{font-size:clamp(3.3rem,8vw,6.6rem);line-height:.99;letter-spacing:-.075em;margin:24px 0 24px;font-weight:780}
+h1 span{background:linear-gradient(100deg,var(--cyan),#8bb9ff 58%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;color:#b6c2d5;font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.75}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:999px;font-weight:700;font-size:.93rem;transition:.2s}
+.btn-primary{background:var(--cyan);color:#07131a;box-shadow:0 8px 28px rgba(100,225,212,.16)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(100,225,212,.25)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.04)}
+.hero-note{margin-top:50px;color:#78869d;font-size:.83rem;letter-spacing:.04em}
+.section{padding:92px 0}
+.section-head{max-width:690px;margin-bottom:38px}
+.kicker{color:var(--cyan);font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:750}
+h2{font-size:clamp(2rem,4.5vw,3.25rem);letter-spacing:-.055em;line-height:1.1;margin:12px 0 15px}
+.section-head p{color:var(--muted);font-size:1.03rem;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pillar{padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));min-height:210px}
+.pillar-num{color:var(--cyan);font-size:.8rem;font-weight:750;letter-spacing:.12em}
+.pillar h3{font-size:1.3rem;letter-spacing:-.03em;margin:26px 0 8px}
+.pillar p{margin:0;color:var(--muted);font-size:.94rem}
+.work-section{background:linear-gradient(180deg,rgba(17,26,45,.7),rgba(9,14,27,0))}
+.work-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.work-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:30px;min-height:260px}
+.work-card.large{grid-row:span 2;min-height:540px;background:radial-gradient(circle at 85% 20%,rgba(100,225,212,.12),transparent 40%),var(--panel)}
+.work-card h3{font-size:1.55rem;letter-spacing:-.04em;margin:18px 0 8px}
+.work-card p{color:var(--muted);max-width:440px;margin:0}
+.tag{display:inline-block;border:1px solid rgba(100,225,212,.25);color:var(--cyan);border-radius:999px;padding:5px 10px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.card-art{position:absolute;right:26px;bottom:22px;width:190px;height:150px;opacity:.85}
+.work-card.large .card-art{width:75%;height:52%;right:5%;bottom:4%}
+.art-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(124,169,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(124,169,255,.13) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(135deg,transparent,#000)}
+.orbit{position:absolute;width:125px;height:125px;border:1px solid rgba(100,225,212,.55);border-radius:50%;right:20px;bottom:10px}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(124,169,255,.45);border-radius:50%;inset:17px;transform:rotate(55deg) scaleX(1.8)}
+.orbit:after{transform:rotate(-55deg) scaleX(1.8)}
+.orbit-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--cyan);right:32px;bottom:105px;box-shadow:0 0 20px var(--cyan)}
+.mini-lines{position:absolute;left:0;bottom:18px;width:100%;display:grid;gap:9px}
+.mini-lines i{height:5px;border-radius:9px;background:linear-gradient(90deg,rgba(100,225,212,.65),rgba(124,169,255,.08));display:block}
+.mini-lines i:nth-child(2){width:72%}.mini-lines i:nth-child(3){width:48%}
+.app-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(100,225,212,.2),rgba(124,169,255,.16));border:1px solid rgba(100,225,212,.25);display:grid;place-items:center;color:var(--cyan);font-size:23px}
+.arrow{position:absolute;right:28px;top:28px;color:var(--muted);font-size:20px}
+
+.projects-head{margin:54px 0 22px}
+.projects-head .kicker{margin-bottom:8px}
+.projects-head h3{font-size:1.55rem;letter-spacing:-.04em;margin:0 0 8px}
+.projects-head p{color:var(--muted);margin:0;max-width:650px}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project-card{position:relative;display:flex;flex-direction:column;min-height:265px;padding:25px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.project-card:hover{border-color:rgba(100,225,212,.35);transform:translateY(-3px);transition:.2s}
+.project-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.project-symbol{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,rgba(100,225,212,.18),rgba(124,169,255,.15));border:1px solid rgba(100,225,212,.22);color:var(--cyan);font-size:21px}
+.project-status{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#b9c7dc;border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+.project-card h4{font-size:1.18rem;letter-spacing:-.025em;margin:22px 0 7px}
+.project-card p{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.project-type{margin-top:auto;color:var(--cyan);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+.note{border:1px solid var(--line);border-radius:22px;padding:28px;background:rgba(255,255,255,.025);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.note p{color:var(--muted);margin:6px 0 0;max-width:620px}
+.note strong{font-size:1.15rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-copy p{color:var(--muted);font-size:1.02rem}
+.values{display:grid;gap:14px}
+.value{display:flex;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}
+.value-icon{color:var(--cyan);font-size:20px;width:28px}
+.value strong{display:block;margin-bottom:3px}
+.value span{color:var(--muted);font-size:.9rem}
+.contact{padding:72px 0 84px}
+.contact-box{border:1px solid rgba(100,225,212,.22);border-radius:28px;padding:clamp(28px,6vw,58px);background:radial-gradient(circle at 100% 0%,rgba(124,169,255,.15),transparent 45%),linear-gradient(135deg,#111d30,#101728)}
+.contact-box h2{max-width:650px}
+.contact-box p{color:var(--muted);max-width:570px;margin-bottom:26px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#7f8ca2;font-size:.83rem}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{color:var(--ink);font-weight:700}
+@media(max-width:760px){
+ .wrap{width:min(var(--max),calc(100% - 36px))}
+ .navlinks,.nav-cta{display:none}.menu{display:block}
+ .nav.open{height:auto;align-items:flex-start;padding:20px 0;flex-wrap:wrap}
+ .nav.open .navlinks{display:flex;flex-direction:column;gap:14px;width:100%;padding:18px 0 5px}
+ .hero{padding:84px 0 68px;min-height:560px}
+ .hero:after{right:-260px;top:140px}
+ .pillars{grid-template-columns:1fr}
+ .work-grid{grid-template-columns:1fr}
+ .work-card.large{grid-row:auto;min-height:390px}
+ .work-card{min-height:230px}
+ .project-grid{grid-template-columns:1fr}
+ .project-card{min-height:220px}
+ .about-grid{grid-template-columns:1fr;gap:28px}
+ .note{align-items:flex-start;flex-direction:column}
+ .section{padding:70px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav" id="nav">
+    <a class="brand" href="#top" aria-label="Milton Systems home"><span class="mark">M</span><span>milton<span style="color:var(--cyan)">systems</span></span></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#approach">Our approach</a><a href="#work">What we create</a><a href="#about">About</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch ↗</a>
+    <button class="menu" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-inner">
+   <div class="eyebrow">Ideas made useful</div>
+   <h1>Create.<br>Develop.<br><span>Innovate.</span></h1>
+   <p class="lead">We turn ideas into practical digital solutions—building tools, systems, and experiences that simplify work, solve everyday problems, and make life easier.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#work">Explore what we create <span>↗</span></a>
+    <a class="btn btn-ghost" href="#about">Discover Milton Systems</a>
+   </div>
+   <div class="hero-note">THINK DIFFERENTLY &nbsp;·&nbsp; BUILD PURPOSEFULLY &nbsp;·&nbsp; MAKE AN IMPACT</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="approach">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">The mindset</div>
+   <h2>Innovation should make a difference.</h2>
+   <p>Good ideas matter most when they become something useful. Our approach is simple: identify a need, build a better way, and keep improving it.</p>
+  </div>
+  <div class="pillars">
+   <article class="pillar"><div class="pillar-num">01 / CREATE</div><h3>Start with an idea.</h3><p>Explore possibilities, rethink routines, and imagine better ways to do things.</p></article>
+   <article class="pillar"><div class="pillar-num">02 / DEVELOP</div><h3>Turn ideas into reality.</h3><p>Design and build practical digital tools, applications, and systems with purpose.</p></article>
+   <article class="pillar"><div class="pillar-num">03 / INNOVATE</div><h3>Make things better.</h3><p>Test, refine, and evolve solutions so they deliver real value in everyday life and work.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section work-section" id="work">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="kicker">A world of possibilities</div>
+   <h2>Built around real needs.</h2>
+   <p>Milton Systems is not limited to one industry. Every project starts with a problem worth solving.</p>
+  </div>
+  <div class="work-grid">
+   <article class="work-card large">
+    <span class="tag">Digital solutions</span><span class="arrow">↗</span>
+    <h3>Useful tools for everyday life.</h3>
+    <p>Purpose-built applications that reduce repetitive tasks, organize information, and help people get things done with less friction.</p>
+    <div class="card-art"><div class="art-grid"></div><div class="orbit"></div><div class="orbit-dot"></div><div class="mini-lines"><i></i><i></i><i></i></div></div>
+   </article>
+   <article class="work-card">
+    <div class="app-icon">⌘</div><span class="arrow">↗</span>
+    <h3>Productivity & automation</h3>
+    <p>Smarter workflows that save time and make complex tasks simpler.</p>
+   </article>
+   <article class="work-card">
+    <div class="app-icon">◎</div><span class="arrow">↗</span>
+    <h3>Simulations & learning</h3>
+    <p>Interactive experiences that help people understand, practice, and improve.</p>
+   </article>
+  </div>
+  <div style="margin-top:18px" class="note">
+   <div><strong>One idea can lead anywhere.</strong><p>From a small personal utility to a full digital platform, the goal stays the same: make something that genuinely helps.</p></div>
+   <a class="btn btn-ghost" href="#contact">Have an idea? ↗</a>
+  </div>
+
+  <div class="projects-head">
+   <div class="kicker">Selected projects</div>
+   <h3>Ideas in development.</h3>
+   <p>A growing collection of independent tools and platforms built under the Milton Systems vision.</p>
+  </div>
+  <div class="project-grid">
+   <article class="project-card">
+    <div class="project-top"><div class="project-symbol">✈</div><span class="project-status">In development</span></div>
+    <h4>C-130J-30 Simulator</h4>
+    <p>An interactive aircraft systems and crew-training environment designed to support procedural review, systems familiarization, and CRM practice.</p>
+    <div class="project-type">Simulation · Aviation</div>
+   </article>
+   <article class="project-card">
+    <div class="project-top"><div class="project-symbol">⌖</div><span class="project-status">In development</span></div>
+    <h4>Aerodrome Information</h4>
+    <p>A digital reference platform for organizing and presenting aerodrome information in a clear, accessible format.</p>
+    <div class="project-type">Information · Aviation</div>
+   </article>
+   <article class="project-card">
+    <div class="project-top"><div class="project-symbol">▤</div><span class="project-status">In development</span></div>
+    <h4>WOC LoaderBase</h4>
+    <p>A workflow and administrative support platform intended to make routine information handling and office tasks more efficient.</p>
+    <div class="project-type">Productivity · Workflow</div>
+   </article>
+  </div>
+  <p style="color:#7f8ca2;font-size:.78rem;margin:18px 2px 0;max-width:900px">Aerodrome Information is intended as a supplementary reference. Always verify operational aeronautical information against current official AIP, NOTAM, charts, and other authorized sources. Milton Systems is independent and is not an official aviation authority or aircraft manufacturer.</p>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="wrap about-grid">
+  <div class="about-copy">
+   <div class="kicker">About Milton Systems</div>
+   <h2>Technology with a practical purpose.</h2>
+   <p>Milton Systems is an independent innovation and development space for ideas that can improve the way we live and work.</p>
+   <p>We believe technology does not need to be complicated to be meaningful. The best solutions are thoughtful, accessible, and designed around the people who use them.</p>
+  </div>
+  <div class="values">
+   <div class="value"><div class="value-icon">✳</div><div><strong>Curiosity first</strong><span>Question the usual way. Look for a better one.</span></div></div>
+   <div class="value"><div class="value-icon">◇</div><div><strong>Purpose in every build</strong><span>Make useful things, not technology for its own sake.</span></div></div>
+   <div class="value"><div class="value-icon">↗</div><div><strong>Always improving</strong><span>Learn, adapt, and keep moving ideas forward.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="contact-box">
+   <div class="kicker">The next idea starts here</div>
+   <h2>Have a problem worth solving?</h2>
+   <p>Every meaningful solution begins with a question, a challenge, or a simple idea. Let's see what it can become.</p>
+   <a class="btn btn-primary" href="mailto:hello@miltonsystems.com">Start a conversation ↗</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap footer-inner">
+  <div><span class="footer-brand">Milton Systems</span><br> Create. Develop. Innovate.</div>
+  <div>Independent ideas. Practical solutions. &nbsp;© <span id="year"></span> Milton Systems.</div>
+ </div>
+</footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
